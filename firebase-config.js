@@ -27,10 +27,10 @@ import {
 
 // 1. Configuração do projeto PROTECTTÚ (substitua pelos valores reais do seu projeto)
 export const firebaseConfig = {
-  apiKey: "proctcomp.firebaseapp.com",
+  apiKey: "AIzaSyCJl3Q9qs4BmEqgjQZbuUbLugcy0A5ZdsE",
   authDomain: "proctcomp.web.app",
   databaseURL: "https://proctcomp-default-rtdb.firebaseio.com",
-  projectId: "proctcomp",
+  projectId: "project-372769766741",
   storageBucket: "proctcomp.firebasestorage.app",
   messagingSenderId: "372769766741",
   appId: "1:372769766741:web:8e6debc3f284b47e8d43dc",
