@@ -1,6 +1,6 @@
 export const firebaseConfig = {
   apiKey: "AIzaSyAYEth74sE4h64HEn7hZ76m-zwcqxVFvsk",
-  authDomain: "proctcomp.firebaseapp.com",
+  authDomain: "https://proctcomp.firebaseapp.com/__/auth/action?mode=action&oobCode=code",
   databaseURL: "https://proctcomp-default-rtdb.firebaseio.com",
   projectId: "proctcomp",
   storageBucket: "proctcomp
