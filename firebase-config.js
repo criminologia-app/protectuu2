@@ -33,7 +33,7 @@ import { getAnalytics } from "firebase/analytics";
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyC7_ePQI2_JdcRJuspdyh7m8MhbzyKAjn4",
+  apiKey: "AIzaSyAYEth74sE4h64HEn7hZ76m-zwcqxVFvsk",
   authDomain: "proctcomp.firebaseapp.com",
   databaseURL: "https://proctcomp-default-rtdb.firebaseio.com",
   projectId: "proctcomp",
