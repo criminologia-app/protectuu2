@@ -1,5 +1,5 @@
 export const firebaseConfig = {
-  apiKey: "/AIzaSyAYEth74sE4h64HEn7hZ76m-zwcqxVFvsk/",
+  apiKey: "AIzaSyAYEth74sE4h64HEn7hZ76m-zwcqxVFvsk",
   authDomain: "proctcomp.firebaseapp.com",
   databaseURL: "https://proctcomp-default-rtdb.firebaseio.com",
   projectId: "proctcomp",
