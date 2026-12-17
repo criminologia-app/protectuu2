@@ -1,0 +1,23 @@
+{
+  "name": "protecttu-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PROTECTTÚ — app nativa (Android/iOS) a partir do mesmo código web",
+  "scripts": {
+    "www": "node scripts/copy-web.js",
+    "icons": "capacitor-assets generate",
+    "sync": "npm run www && cap sync",
+    "android": "npm run sync && npm run native && cap open android",
+    "ios": "npm run sync && cap open ios",
+    "native": "node scripts/apply-native.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.5.3",
+    "@capacitor/core": "^8.5.3",
+    "@capacitor/ios": "^8.5.3"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.5.3"
+  }
+}

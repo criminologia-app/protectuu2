@@ -1,0 +1,434 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "communities": {
+      "$cid": {
+        ".write": "auth != null && ((!data.exists() && newData.child('meta/adminUid').val() === auth.uid && newData.child('secret/joinKey').exists() && newData.child('members/'+auth.uid+'/key').val() === newData.child('secret/joinKey').val()) || (data.exists() && !newData.exists() && data.child('meta/adminUid').val() === auth.uid))",
+        ".validate": "newData.hasChildren(['meta','secret','members'])",
+        "meta": {
+          ".read": "(auth != null && root.child('communities/'+$cid+'/members/'+auth.uid).exists()) || (auth != null && root.child('admins/'+auth.uid).val() === true)",
+          ".validate": "newData.hasChildren(['name','adminUid','created'])",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 40"
+          },
+          "adminUid": {
+            ".validate": "newData.isString()"
+          },
+          "created": {
+            ".validate": "newData.val() === now"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "secret": {
+          ".read": false,
+          "joinKey": {
+            ".validate": "newData.isString() && newData.val().length === 64"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "info": {
+          ".read": "(auth != null && root.child('communities/'+$cid+'/members/'+auth.uid).exists()) || (auth != null && root.child('admins/'+auth.uid).val() === true)",
+          ".write": "auth != null && root.child('communities/'+$cid+'/meta/adminUid').val() === auth.uid",
+          "description": {
+            ".validate": "newData.isString() && newData.val().length <= 500"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "members": {
+          ".read": "(auth != null && root.child('communities/'+$cid+'/members/'+auth.uid).exists()) || (auth != null && root.child('admins/'+auth.uid).val() === true)",
+          "$uid": {
+            ".write": "auth != null && ((auth.uid === $uid && (!newData.exists() || (root.child('communities/'+$cid+'/secret/joinKey').exists() && newData.child('key').val() === root.child('communities/'+$cid+'/secret/joinKey').val()))) || (!newData.exists() && root.child('communities/'+$cid+'/meta/adminUid').val() === auth.uid))",
+            ".validate": "newData.hasChildren(['name','joined','key'])",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+            },
+            "joined": {
+              ".validate": "newData.val() === now"
+            },
+            "key": {
+              ".validate": "newData.isString() && newData.val().length === 64"
+            },
+            "phone": {
+              ".validate": "newData.isString() && newData.val().length <= 20"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "alerts": {
+          ".read": "(auth != null && root.child('communities/'+$cid+'/members/'+auth.uid).exists()) || (auth != null && root.child('admins/'+auth.uid).val() === true)",
+          "$aid": {
+            ".write": "auth != null && ((!data.exists() && newData.exists() && root.child('communities/'+$cid+'/members/'+auth.uid).exists() && newData.child('uid').val() === auth.uid) || (data.exists() && !newData.exists() && root.child('communities/'+$cid+'/meta/adminUid').val() === auth.uid))",
+            ".validate": "newData.hasChildren(['uid','user','text','ts','type'])",
+            "uid": {
+              ".validate": "newData.isString()"
+            },
+            "user": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+            },
+            "text": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 500"
+            },
+            "ts": {
+              ".validate": "newData.val() === now"
+            },
+            "type": {
+              ".validate": "newData.val() === 'alerta' || newData.val() === 'sos'"
+            },
+            "lat": {
+              ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90"
+            },
+            "lng": {
+              ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"
+            },
+            "$other": {
+              ".validate": false
+            },
+            "acks": {
+              "$uid": {
+                ".write": "auth != null && auth.uid === $uid && root.child('communities/'+$cid+'/members/'+auth.uid).exists()",
+                ".validate": "newData.val() === now"
+              }
+            },
+            "pol": {
+              ".validate": "newData.isString() && newData.val().length <= 20"
+            },
+            "polNome": {
+              ".validate": "newData.isString() && newData.val().length <= 60"
+            },
+            "handled": {
+              ".write": "auth != null && root.child('admins/'+auth.uid).val() === true",
+              ".validate": "newData.val() === now"
+            },
+            "for": {
+              "$h": {
+                ".validate": "$h.length === 16 && newData.val() === true"
+              }
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        },
+        "chat": {
+          ".read": "(auth != null && root.child('communities/'+$cid+'/members/'+auth.uid).exists()) || (auth != null && root.child('admins/'+auth.uid).val() === true)",
+          "$mid": {
+            ".write": "auth != null && ((!data.exists() && newData.exists() && root.child('communities/'+$cid+'/members/'+auth.uid).exists() && newData.child('uid').val() === auth.uid) || (data.exists() && !newData.exists() && root.child('communities/'+$cid+'/meta/adminUid').val() === auth.uid))",
+            ".validate": "newData.hasChildren(['uid','user','text','ts'])",
+            "uid": {
+              ".validate": "newData.isString()"
+            },
+            "user": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+            },
+            "text": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 500"
+            },
+            "ts": {
+              ".validate": "newData.val() === now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    },
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid"
+      }
+    },
+    "index": {
+      ".read": "auth != null && root.child('admins/'+auth.uid).val() === true",
+      "$cid": {
+        ".write": "auth != null && ((!data.exists() && (newData.child('adminUid').val() === auth.uid || root.child('admins/'+auth.uid).val() === true)) || (data.exists() && !newData.exists() && (data.child('adminUid').val() === auth.uid || root.child('admins/'+auth.uid).val() === true)))",
+        ".validate": "newData.hasChildren(['name','adminUid','created'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 40"
+        },
+        "adminUid": {
+          ".validate": "newData.isString()"
+        },
+        "created": {
+          ".validate": "newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "config": {
+      "police": {
+        ".read": "auth != null && root.child('admins/'+auth.uid).val() === true",
+        ".write": "auth != null && root.child('admins/'+auth.uid).val() === true",
+        "$id": {
+          ".validate": "newData.hasChildren(['name','number'])",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 60"
+          },
+          "number": {
+            ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 20"
+          },
+          "lat": {
+            ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90"
+          },
+          "lng": {
+            ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"
+          },
+          "ts": {
+            ".validate": "newData.val() === now"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "presence": {
+      ".read": "auth != null && root.child('admins/'+auth.uid).val() === true",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['cid','name','ts'])",
+        "cid": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "ts": {
+          ".validate": "newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        },
+        "lat": {
+          ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90"
+        },
+        "lng": {
+          ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"
+        },
+        "pts": {
+          ".validate": "newData.val() === now"
+        }
+      }
+    },
+    "antiSecret": {
+      "$id": {
+        ".write": "auth != null && !data.exists()",
+        ".validate": "newData.isString() && newData.val().length === 64"
+      }
+    },
+    "antiProof": {
+      "$id": {
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid && newData.val() === root.child('antiSecret/'+$id).val()",
+          ".validate": "newData.isString()"
+        }
+      }
+    },
+    "antiPub": {
+      ".read": "auth != null && root.child('admins/'+auth.uid).val() === true",
+      "$id": {
+        "stolen": {
+          ".read": "auth != null",
+          ".write": "auth != null && (root.child('antiProof/'+$id+'/'+auth.uid).exists() || root.child('admins/'+auth.uid).val() === true)",
+          ".validate": "newData.val() === now"
+        }
+      }
+    },
+    "anti": {
+      ".read": "auth != null && root.child('admins/'+auth.uid).val() === true",
+      "$id": {
+        ".read": "auth != null && root.child('antiProof/'+$id+'/'+auth.uid).exists()",
+        "info": {
+          ".write": "auth != null && ((!data.exists() && root.child('antiSecret/'+$id).exists()) || root.child('antiProof/'+$id+'/'+auth.uid).exists())",
+          ".validate": "newData.hasChildren(['brand','model','imei','owner','ts'])",
+          "brand": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+          },
+          "model": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+          },
+          "owner": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+          },
+          "imei": {
+            ".validate": "newData.isString() && newData.val().length <= 20"
+          },
+          "imei2": {
+            ".validate": "newData.isString() && newData.val().length <= 20"
+          },
+          "serial": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "color": {
+            ".validate": "newData.isString() && newData.val().length <= 30"
+          },
+          "operator": {
+            ".validate": "newData.isString() && newData.val().length <= 30"
+          },
+          "ownerTel": {
+            ".validate": "newData.isString() && newData.val().length <= 20"
+          },
+          "notes": {
+            ".validate": "newData.isString() && newData.val().length <= 300"
+          },
+          "ts": {
+            ".validate": "newData.val() === now"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "pos": {
+          ".write": "auth != null && root.child('antiSecret/'+$id).exists()",
+          ".validate": "newData.hasChildren(['lat','lng','ts'])",
+          "lat": {
+            ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90"
+          },
+          "lng": {
+            ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"
+          },
+          "acc": {
+            ".validate": "newData.isNumber()"
+          },
+          "bat": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+          },
+          "chg": {
+            ".validate": "newData.isBoolean()"
+          },
+          "ts": {
+            ".validate": "newData.val() === now"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "trail": {
+          "$k": {
+            ".write": "auth != null && root.child('antiSecret/'+$id).exists()",
+            ".validate": "$k.length <= 2 && newData.hasChildren(['lat','lng','ts'])",
+            "lat": {
+              ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90"
+            },
+            "lng": {
+              ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"
+            },
+            "acc": {
+              ".validate": "newData.isNumber()"
+            },
+            "bat": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+            },
+            "chg": {
+              ".validate": "newData.isBoolean()"
+            },
+            "ts": {
+              ".validate": "newData.val() === now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "incidents": {
+      ".read": "auth != null",
+      "$id": {
+        ".write": "auth != null && ((!data.exists() && newData.exists() && newData.child('u').val() === auth.uid) || (data.exists() && !newData.exists() && (data.child('u').val() === auth.uid || (auth != null && root.child('admins/'+auth.uid).val() === true))))",
+        ".validate": "newData.hasChildren(['t','lat','lng','ts','u'])",
+        "t": {
+          ".validate": "newData.val() === 'assalto' || newData.val() === 'roubo_telemovel' || newData.val() === 'roubo_veiculo' || newData.val() === 'suspeito' || newData.val() === 'acidente' || newData.val() === 'escuro' || newData.val() === 'tranquila' || newData.val() === 'iluminada'"
+        },
+        "lat": {
+          ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90"
+        },
+        "lng": {
+          ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"
+        },
+        "ts": {
+          ".validate": "newData.val() === now"
+        },
+        "u": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+        },
+        "d": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 140"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "notices": {
+      ".read": "auth != null",
+      "$id": {
+        ".write": "auth != null && root.child('admins/'+auth.uid).val() === true",
+        ".validate": "newData.hasChildren(['title','text','sev','ts'])",
+        "title": {
+          ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 80"
+        },
+        "text": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 500"
+        },
+        "sev": {
+          ".validate": "newData.val() === 'info' || newData.val() === 'atencao' || newData.val() === 'perigo'"
+        },
+        "lat": {
+          ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90"
+        },
+        "lng": {
+          ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"
+        },
+        "rad": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 500"
+        },
+        "ts": {
+          ".validate": "newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "questions": {
+      ".read": "auth != null && root.child('admins/'+auth.uid).val() === true",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$qid": {
+          ".write": "auth != null && ((auth.uid === $uid && !data.exists() && !newData.child('answer').exists()) || (auth != null && root.child('admins/'+auth.uid).val() === true))",
+          ".validate": "newData.hasChildren(['text','ts'])",
+          "text": {
+            ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 500"
+          },
+          "ts": {
+            ".validate": "newData.val() === now"
+          },
+          "answer": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 1000"
+          },
+          "ats": {
+            ".validate": "newData.val() === now"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}

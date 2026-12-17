@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https: wss:; frame-src https://*.firebaseapp.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PROTECTTÚ - Segurança</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#05070a">
+</head>
+<body>
+  <div class="container page-fade-in">
+    <header><h1 class="logo-title">SEGURANÇA</h1><p class="subtitle">Zonas, conselhos e respostas</p></header>
+    <div id="cfgNotice" class="notice hidden">Firebase não configurado: o mapa de zonas, os avisos e as perguntas ficam desativados. Os conselhos funcionam sempre.</div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="pResumo" type="button">📊 Resumo</button>
+      <button class="tab" data-tab="pMapa" type="button">🗺 Mapa</button>
+      <button class="tab" data-tab="pReportar" type="button">📝 Reportar</button>
+      <button class="tab" data-tab="pConselhos" type="button">💡 Conselhos</button>
+      <button class="tab" data-tab="pPerguntas" type="button">❓ Perguntas</button>
+      <button class="tab" data-tab="pAvisos" type="button">📢 Avisos</button>
+    </div>
+
+    <div id="pResumo" class="pane">
+      <section class="glass-card"><h3>A sua zona agora</h3><div id="rLevel"></div><p class="muted" id="rText"></p><div id="rBy"></div>
+        <button class="btn-secondary btn-block" id="locBtn" type="button" style="margin-top:12px">📍 Usar a minha posição</button></section>
+      <section class="glass-card"><h3>Dicas para esta situação</h3><ul id="rTips" class="tips"></ul></section>
+      <p class="muted" id="rNote"></p>
+    </div>
+
+    <div id="pMapa" class="pane hidden">
+      <section class="glass-card"><div id="zmap" class="zmap"></div>
+        <div class="legend2"><span><i style="background:#ff4d4f"></i>Risco alto</span><span><i style="background:#fbbf24"></i>Atenção</span><span><i style="background:#22d36b"></i>Tranquila</span><span><i style="background:#8c98ad"></i>Poucos dados</span></div>
+        <p class="muted" style="margin-top:8px">Sem cor = sem ocorrências reportadas (não significa que seja seguro). Toque numa zona para ver o detalhe.</p></section>
+    </div>
+
+    <div id="pReportar" class="pane hidden">
+      <form id="rForm" class="glass-card" novalidate>
+        <h3>Reportar uma ocorrência</h3>
+        <p class="muted" style="margin-bottom:12px">Ajude os outros. A posição é arredondada (≈100 m). <b>Não escreva nomes nem dados pessoais.</b> Em emergência, contacte primeiro as autoridades.</p>
+        <div class="form-group"><label for="rTipo">O que aconteceu?</label><select id="rTipo" class="form-control"></select></div>
+        <div class="form-group"><label for="rDesc">Descrição curta (opcional, máx. 140)</label><input id="rDesc" class="form-control" maxlength="140" autocomplete="off"></div>
+        <div class="form-group"><label>Posição</label><div id="rPos" class="muted">Ainda sem posição.</div>
+          <div class="stack" style="margin-top:8px"><button class="btn-secondary btn-block" id="rUse" type="button">📍 Usar a minha posição</button><button class="btn-secondary btn-block" id="rPick" type="button">🗺 Escolher no mapa</button></div></div>
+        <div class="field-error" id="rErr" role="alert"></div>
+        <button class="btn-primary" type="submit">Enviar ocorrência</button>
+      </form>
+    </div>
+
+    <div id="pConselhos" class="pane hidden"><div id="adv"></div></div>
+
+    <div id="pPerguntas" class="pane hidden">
+      <section class="glass-card"><h3>Pergunte ao PROTECTTÚ</h3>
+        <div class="form-group"><input id="qSearch" class="form-control" placeholder="Ex.: o que fazer se me roubarem o telemóvel?" autocomplete="off"></div>
+        <div id="qRes"></div>
+        <p class="muted">Respostas gerais e automáticas; não substituem a polícia nem os serviços de emergência.</p></section>
+      <form id="qForm" class="glass-card" novalidate>
+        <h3>Não encontrou? Pergunte à Central</h3>
+        <div class="form-group"><textarea id="qText" class="form-control" rows="3" maxlength="500" placeholder="Escreva a sua pergunta…"></textarea></div>
+        <div class="field-error" id="qErr" role="alert"></div>
+        <button class="btn-primary" type="submit">Enviar à Central</button>
+      </form>
+      <section class="glass-card"><h3>As minhas perguntas</h3><div id="qMine"><p class="muted">Ainda não fez perguntas.</p></div></section>
+    </div>
+
+    <div id="pAvisos" class="pane hidden"><div id="nList"><p class="muted">A carregar…</p></div></div>
+  </div>
+
+  <div id="nav"></div>
+  <script src="common.js"></script>
+  <script src="alarm.js"></script>
+  <script src="native-guardian.js"></script>
+  <script type="module" src="alarmwatch.js"></script>
+  <script src="zones.js"></script>
+  <script src="seguranca-dados.js"></script>
+  <script type="module" src="seguranca.js"></script>
+</body>
+</html>

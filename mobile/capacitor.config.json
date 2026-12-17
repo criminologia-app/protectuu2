@@ -1,0 +1,7 @@
+{
+  "appId": "ao.protecttu.app",
+  "appName": "PROTECTTÚ",
+  "webDir": "www",
+  "backgroundColor": "#05070a",
+  "server": { "androidScheme": "https", "iosScheme": "https" }
+}

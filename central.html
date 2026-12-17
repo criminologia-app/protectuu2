@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https: wss:; frame-src https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>PROTECTTÚ — Central de Controlo</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="central.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PROTECTTÚ">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#05070a">
+</head>
+<body class="central">
+  <section id="lock" class="lock">
+    <form id="login" class="glass-card" novalidate>
+      <h1 class="logo-title">CENTRAL</h1>
+      <p class="subtitle">Acesso restrito ao administrador</p>
+      <div class="form-group"><label for="em">O seu e-mail de administrador</label><input id="em" class="form-control" type="email" autocomplete="username" required></div>
+      <div class="form-group"><label for="pw">Palavra-passe</label><input id="pw" class="form-control" type="password" autocomplete="current-password" required></div>
+      <div class="field-error" id="err" role="alert"></div>
+      <div id="uidBox" class="notice hidden" style="margin-top:10px"><div id="uidMsg"></div><div class="code" id="uidVal" style="font:700 .85rem ui-monospace,monospace;word-break:break-all;margin:8px 0"></div><button class="btn-secondary btn-sm" id="uidCopy" type="button">Copiar UID</button> <button class="btn-secondary btn-sm hidden" id="verifyBtn" type="button">Enviar e-mail de verificação</button> <button class="btn-secondary btn-sm hidden" id="retryBtn" type="button">Já verifiquei — tentar de novo</button></div>
+      <button class="btn-primary" id="go" type="submit">Entrar</button>
+      <details style="margin-top:14px"><summary class="muted" style="cursor:pointer">Não consigo entrar — o que fazer?</summary>
+        <ol class="muted" style="padding-left:20px;line-height:1.7;margin-top:8px;font-size:.8rem">
+          <li>Firebase → <b>Authentication → Sign-in method</b> → ative <b>E-mail/Senha</b> e, em <i>Settings → User actions</i>, <b>desative o registo de novos utilizadores</b>.</li>
+          <li><b>Authentication → Users → Add user</b>: o <b>seu e-mail</b> e a <b>sua palavra-passe</b>.</li>
+          <li>Na pasta do projeto: <code>python3 tools/set-admin-email.py o-seu@email.com</code> e publique o <code>database.rules.json</code> no Firebase.</li>
+          <li>Entre aqui. Se pedir, use «Enviar e-mail de verificação», abra a mensagem na sua caixa de correio e volte a tentar.</li></ol></details>
+    </form>
+  </section>
+
+  <main id="hud" class="hud hidden">
+    <header class="top">
+      <span class="hd">MONITORIZAÇÃO ATIVA//**</span>
+      <h1>PROTECTTÚ // CENTRAL DE CONTROLO // <span id="opsId"></span></h1>
+      <span class="tr"><span class="clock" id="clock"></span><span class="clock" id="idle"></span><span class="pill" id="link">Ligado</span><button class="btn-secondary btn-sm" id="out" type="button">Sair</button></span>
+    </header>
+    <div id="banner" class="banner hidden" role="alert"></div>
+
+    <div class="shell">
+      <nav class="side" aria-label="Secções da Central">
+        <button class="tb on" data-v="home" type="button">◉ Visão geral</button>
+        <button class="tb" data-v="map" type="button">⌖ Mapa</button>
+        <button class="tb" data-v="comms" type="button">♙ Comunidades</button>
+        <button class="tb" data-v="alerts" type="button">! Alertas</button>
+        <button class="tb" data-v="act" type="button">⌁ Atividade</button>
+        <button class="tb" data-v="anti" type="button">📱 Anti-roubo</button>
+        <button class="tb" data-v="seg" type="button">🛡 Segurança</button>
+        <button class="tb" data-v="pol" type="button">🚓 Polícia</button>
+        <button class="tb" data-v="sys" type="button">⚙ Sistema</button>
+      </nav>
+
+      <div class="views">
+        <section id="v-home" class="view on"><div class="home">
+          <aside class="fr left">
+            <div class="hd">Análise do sistema v.1</div><div id="nums" class="nums"></div>
+            <div class="hd">Último evento</div><div id="last" class="lines"></div>
+            <div class="hd">Atividade das últimas 24 h</div><div class="eq" id="eq"></div>
+            <div class="gwrap"><div class="gauge" id="gauge"><span id="gv">0%</span></div><div class="lines"><div>S.O.S RESPONDIDOS</div><div id="gsub"></div></div></div>
+          </aside>
+          <section class="ring"><div class="ringbox"><canvas id="globe" aria-label="Globo com utilizadores e alertas"></canvas><canvas id="ringc" aria-hidden="true"></canvas></div><div class="cap" id="cap">A AGUARDAR DADOS…</div></section>
+          <aside class="rcol">
+            <div class="fr"><div class="hd">Fila de ação — sem resposta</div>
+              <label class="mini">Agir se ninguém responder em
+                <select id="wait"><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="30">30 min</option></select></label>
+              <div id="queue"></div></div>
+            <div class="fr"><div class="hd">Comunidades criadas</div><div class="regwrap sm"><table id="tCommsH"></table></div></div>
+            <div class="fr"><div class="hd" id="uHd">Utilizadores</div><div class="regwrap sm"><table id="tUsersH"></table></div></div>
+          </aside>
+          <section class="fr strip"><div id="tags" class="tags"></div></section>
+        </div></section>
+
+        <section id="v-map" class="view"><div class="fr">
+          <div class="regtop"><div class="hd">Mapa operacional</div>
+            <div class="mini"><span class="seg"><button class="tb on" data-m="globe" type="button">🌐 Globo</button><button class="tb" data-m="streets" type="button">🗺 Ruas</button></span>
+              <select id="mapF"><option value="all">Todos os alertas</option><option value="sos">Só S.O.S</option><option value="un">Só sem resposta</option></select><span id="mapInfo"></span></div></div>
+          <div class="mapwrap">
+            <div class="mapmain"><div id="gbox"><canvas id="globe2" aria-label="Globo com utilizadores e alertas"></canvas></div><div id="map2" class="hidden"></div>
+              <div class="legend"><span><i class="lg c"></i>Utilizador</span><span><i class="lg r"></i>S.O.S ativo</span><span><i class="lg o"></i>Aparelho roubado</span><span><i class="lg b"></i>Polícia</span><span>Arraste para rodar · roda do rato para aproximar</span></div></div>
+            <aside class="mapside"><div class="hd">Comunidades criadas</div><div class="regwrap sm"><table id="tCommsM"></table></div>
+              <div class="hd" id="uHd2" style="margin-top:14px">Utilizadores</div><div class="regwrap sm"><table id="tUsersM"></table></div></aside>
+          </div></div></section>
+
+        <section id="v-comms" class="view">
+          <div class="fr"><div class="hd">Comunidades (clique para filtrar)</div><div class="regwrap"><table id="tComms"></table></div></div>
+          <div class="fr"><div class="hd" id="mHd">Membros</div><div class="regwrap"><table id="tMembers"></table></div></div></section>
+
+        <section id="v-alerts" class="view"><div class="fr">
+          <div class="regtop"><div class="hd">Registo completo de alertas</div>
+            <div class="tabs2"><button class="tb on" data-f="all" type="button">TODOS</button><button class="tb" data-f="sos" type="button">S.O.S</button><button class="tb" data-f="un" type="button">SEM RESPOSTA</button></div>
+            <button class="tb" id="csv" type="button">⬇ Exportar CSV</button></div>
+          <div class="regwrap"><table id="tAlerts"></table></div></div></section>
+
+        <section id="v-act" class="view"><div class="fr"><div class="hd">Atividade em tempo real</div><div id="tl" class="lines tl"></div></div></section>
+
+        <section id="v-anti" class="view"><div class="fr"><div class="hd">Aparelhos protegidos (anti-roubo)</div><div class="regwrap"><table id="tAnti"></table></div></div></section>
+
+        <section id="v-seg" class="view">
+          <div class="fr"><div class="hd">Publicar aviso para os utilizadores</div>
+            <form id="nform" novalidate>
+              <input id="nt" class="in" placeholder="Título (ex.: Assaltos na zona do mercado)" maxlength="80">
+              <textarea id="nx" class="in" rows="3" maxlength="500" placeholder="Texto do aviso…"></textarea>
+              <div class="mini"><select id="ns"><option value="info">Informação</option><option value="atencao">Atenção</option><option value="perigo">Perigo</option></select>
+                <input id="nlat" class="in" type="number" step="any" placeholder="Latitude (opcional)" style="width:170px;margin:0"><input id="nlng" class="in" type="number" step="any" placeholder="Longitude" style="width:150px;margin:0"><input id="nrad" class="in" type="number" step="any" placeholder="Raio km" style="width:100px;margin:0"></div>
+              <button class="tb go" type="submit" style="margin-top:8px">Publicar aviso</button><div class="field-error" id="nerr"></div></form>
+            <div class="hd" style="margin-top:14px">Avisos publicados</div><div id="nlist"></div></div>
+          <div class="fr"><div class="hd">Perguntas dos utilizadores (clique para responder)</div><div class="regwrap"><table id="tQ"></table></div><div id="qans"></div></div>
+          <div class="fr"><div class="hd">Ocorrências reportadas (moderação)</div><div class="regwrap"><table id="tInc"></table></div></div>
+        </section>
+
+        <section id="v-pol" class="view"><div class="fr">
+          <div class="hd">Polícia mais próxima — unidades registadas</div><div id="units"></div>
+          <form id="uform" novalidate>
+            <input id="un" class="in" placeholder="Unidade (ex: Esquadra do Cazenga)" maxlength="60">
+            <input id="unum" class="in" type="tel" placeholder="Número" maxlength="20">
+            <div class="mini"><button class="tb" id="mark" type="button">📍 Marcar posição no mapa</button><span id="ucoord">sem posição</span></div>
+            <button class="tb go" type="submit">Guardar unidade</button><div class="field-error" id="uerr"></div>
+          </form></div></section>
+
+        <section id="v-sys" class="view">
+          <div class="fr"><div class="hd">Estado do sistema (dados reais)</div><div id="sys" class="lines"></div></div>
+          <div class="fr"><div class="hd">Adicionar comunidade existente à Central</div>
+            <form id="addc" novalidate><input id="addn" class="in" placeholder="Nome da comunidade" maxlength="40"><button class="tb go" type="submit">Adicionar</button><div class="field-error" id="adderr"></div></form></div></section>
+      </div>
+    </div>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="zones.js"></script>
+  <script src="world-land.js"></script>
+  <script src="globe.js"></script>
+  <script src="central-ui.js"></script>
+  <script type="module" src="central.js"></script>
+</body>
+</html>

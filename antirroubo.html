@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https: wss:; frame-src https://*.firebaseapp.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PROTECTTÚ - Anti-roubo</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="leaflet.css">
+  <style>.amap{height:240px;border-radius:14px;border:1px solid var(--silver);margin:10px 0;background:#0b1329}
+  .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}
+  .code{font:800 1.15rem ui-monospace,Consolas,monospace;letter-spacing:2px;word-break:break-all;text-align:center;padding:14px;border:2px dashed var(--warn);border-radius:12px;margin:10px 0}
+  .rdot2{display:block;width:16px;height:16px;border-radius:50%;background:#ff1744;border:2px solid #fff;box-shadow:0 0 12px #ff1744}</style>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PROTECTTÚ">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#05070a">
+</head>
+<body>
+  <div class="container page-fade-in">
+    <header><h1 class="logo-title">ANTI-ROUBO</h1><p class="subtitle" id="sub">Proteja o seu telemóvel</p></header>
+    <div id="cfgNotice" class="notice hidden">Firebase não configurado — a proteção na nuvem fica desativada.</div>
+
+    <section class="glass-card">
+      <h3>🛰️ Encontrar com o sistema (Google / Apple)</h3>
+      <p class="muted" style="margin-bottom:10px">O Android e o iPhone têm localização própria, ligada à sua conta, que resiste até à reposição de fábrica. O PROTECTTÚ não pode controlá-la (é do sistema), mas guia-o e abre-a por si.</p>
+      <div id="sysFind" class="stack"></div>
+    </section>
+
+    <section class="glass-card" id="sFicha">
+      <h3>📋 Ficha do aparelho</h3>
+      <p class="muted" style="margin-bottom:12px">Para agir em caso de roubo. IMEI: marque <b>*#06#</b> no telemóvel ou veja na caixa.</p>
+      <div class="notice"><b>O PROTECTTÚ não localiza o telemóvel pelo IMEI.</b> O IMEI serve para a <b>polícia e a operadora</b> o bloquearem ou rastrearem (com pedido oficial). O PROTECTTÚ localiza pela <b>última posição que o próprio aparelho enviou</b> (com o Guardião ativo e a app aberta) e pelo Encontrar Dispositivo / Buscar.</div>
+      <form id="aForm" novalidate>
+        <div class="form-group"><label for="aOwner">O seu nome</label><input id="aOwner" class="form-control" maxlength="40"></div>
+        <div class="form-group"><label for="aOwnerTel">O seu outro telefone (opcional)</label><input id="aOwnerTel" class="form-control" type="tel" maxlength="20"></div>
+        <div class="form-group"><label for="aBrand">Marca</label><input id="aBrand" class="form-control" maxlength="40" placeholder="Samsung, Tecno, iPhone…"></div>
+        <div class="form-group"><label for="aModel">Modelo</label><input id="aModel" class="form-control" maxlength="40"></div>
+        <div class="form-group"><label for="aColor">Cor / sinais particulares</label><input id="aColor" class="form-control" maxlength="30"></div>
+        <div class="form-group"><label for="aImei">IMEI 1 (15 dígitos)</label><input id="aImei" class="form-control" inputmode="numeric" maxlength="20"></div>
+        <div class="form-group"><label for="aImei2">IMEI 2 (opcional)</label><input id="aImei2" class="form-control" inputmode="numeric" maxlength="20"></div>
+        <div class="form-group"><label for="aSerial">Nº de série (opcional)</label><input id="aSerial" class="form-control" maxlength="40"></div>
+        <div class="form-group"><label for="aOp">Operadora e nº do cartão SIM (opcional)</label><input id="aOp" class="form-control" maxlength="30" placeholder="Unitel 9XX XXX XXX"></div>
+        <div class="form-group"><label for="aNotes">Notas (opcional)</label><textarea id="aNotes" class="form-control" maxlength="300" rows="2"></textarea></div>
+        <div class="notice"><label class="check"><input type="checkbox" id="aConsent"><span>Autorizo o PROTECTTÚ a guardar esta ficha na nuvem e a registar a posição e a bateria <b>deste telemóvel</b> para o localizar em caso de roubo. Posso desativar quando quiser.</span></label></div>
+        <div class="field-error" id="aErr" role="alert"></div>
+        <button class="btn-primary" type="submit" id="aGo">Guardar e proteger</button>
+      </form>
+    </section>
+
+    <section class="glass-card hidden" id="sReg">
+      <h3>✅ Aparelho protegido</h3>
+      <div id="codeWrap" class="hidden">
+        <div class="notice">Este é o seu <b>código de recuperação</b>. Aparece <b>só agora</b> e não fica guardado no telemóvel (se o ladrão o abrir, não o encontra). Guarde-o noutro lugar: papel, e-mail para si, ou um familiar.</div>
+        <div class="code" id="codeBox"></div>
+        <button class="btn-secondary btn-block" id="codeCopy" type="button">Copiar código</button>
+        <label class="check" style="margin-top:10px"><input type="checkbox" id="codeOk"><span>Guardei o código num lugar seguro.</span></label>
+      </div>
+      <label class="check" style="margin:12px 0"><input type="checkbox" id="aOn"><span>Ativar <b>localização anti-roubo</b>: envia posição e bateria de 3 em 3 min quando o <b>Guardião</b> está ativo e a app aberta.</span></label>
+      <button class="btn-secondary btn-block" id="locBtn" type="button">📍 Onde está o meu telemóvel agora</button>
+      <div id="myMap" class="amap hidden"></div><p class="muted" id="myInfo"></p>
+    </section>
+
+    <section class="glass-card">
+      <h3>🔑 Noutro aparelho: ver e marcar como roubado</h3>
+      <p class="muted" style="margin-bottom:10px">Introduza o código de recuperação.</p>
+      <div class="form-group"><input id="ownCode" class="form-control" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off" autocapitalize="characters"></div>
+      <div class="field-error" id="ownErr" role="alert"></div>
+      <button class="btn-primary" id="ownGo" type="button">Entrar</button>
+      <div id="ownBox" class="hidden">
+        <div id="ownState" class="notice" style="margin-top:12px"></div>
+        <div id="ownMap" class="amap"></div><p class="muted" id="ownInfo"></p>
+        <div class="stack"><button class="btn-danger" id="ownStolen" type="button"></button>
+          <button class="btn-secondary btn-block" id="ownCopy" type="button">📄 Copiar relatório para a polícia</button>
+          <a class="btn-secondary btn-block hidden" id="ownSms" href="#">✉ SMS para a polícia indicada</a></div>
+        <div class="notice" style="margin-top:12px">🚓 <b>Entregue a localização à polícia.</b> Não vá recuperar o aparelho sozinho: pode ser perigoso. Dê o relatório (IMEI + posição) à esquadra e à operadora para bloquearem.</div>
+      </div>
+    </section>
+  </div>
+
+  <div id="nav"></div>
+  <script src="common.js"></script>
+  <script src="alarm.js"></script>
+  <script src="native-guardian.js"></script>
+  <script src="leaflet.js" data-optional="1"></script>
+  <script type="module" src="antirroubo.js"></script>
+  <script type="module" src="antiwatch.js"></script>
+  <script type="module" src="alarmwatch.js"></script>
+</body>
+</html>

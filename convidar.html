@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https: wss:; frame-src https://*.firebaseapp.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PROTECTTÚ - Convidar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container page-fade-in">
+    <header><h1 class="logo-title">CONVIDAR</h1><p class="subtitle" id="sub">Instale a app e entre na comunidade</p></header>
+
+    <section class="glass-card" style="text-align:center">
+      <div class="form-group" style="text-align:left"><label for="kind">Convidar para</label><select id="kind" class="form-control"></select></div>
+      <div style="background:#fff;padding:10px;border-radius:14px;display:inline-block"><img id="qr" alt="QR Code do convite" width="220" height="220" style="display:block"></div>
+      <p class="muted" id="link" style="margin-top:10px;word-break:break-all"></p>
+      <div id="warn" class="notice hidden" style="text-align:left;margin-top:10px"></div>
+      <div class="stack" style="margin-top:12px">
+        <button id="share" class="btn-primary" type="button">📤 Partilhar convite</button>
+        <a id="wa" class="btn-secondary btn-block" target="_blank" rel="noopener noreferrer" href="#">WhatsApp</a>
+        <a id="sms" class="btn-secondary btn-block" href="#">✉ SMS</a>
+        <button id="copy" class="btn-secondary btn-block" type="button">Copiar link</button>
+        <button id="png" class="btn-secondary btn-block" type="button">⬇ Descarregar QR (PNG)</button>
+      </div>
+    </section>
+    <div class="notice">🔐 O QR <b>não leva a senha</b>. Diga a senha à pessoa em separado (chamada ou mensagem privada).</div>
+
+    <section class="glass-card">
+      <h3>Endereço público da app</h3>
+      <p class="muted" style="margin-bottom:10px">É o que o QR abre. Tem de ser o endereço real (ex.: https://o-seu-nome.github.io/protecttu/), não um endereço local.</p>
+      <input id="site" class="form-control" placeholder="https://…" autocomplete="off" inputmode="url">
+      <div class="field-error" id="siteErr"></div>
+      <button id="siteSave" class="btn-secondary btn-block" type="button" style="margin-top:8px">Guardar endereço</button>
+    </section>
+  </div>
+  <div id="nav"></div>
+  <script src="common.js"></script>
+  <script src="qrcode.js"></script>
+  <script src="convidar.js"></script>
+</body>
+</html>

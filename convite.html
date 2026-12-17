@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https: wss:; frame-src https://*.firebaseapp.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PROTECTTÚ — Convite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container page-fade-in" style="text-align:center;padding-bottom:30px">
+    <img src="images/icon-192.png" alt="PROTECTTÚ" width="96" height="96" style="border-radius:22px;margin:10px auto 12px;display:block">
+    <h1 class="logo-title">PROTECTTÚ</h1>
+    <p class="subtitle">Segurança em rede</p>
+
+    <section id="invBox" class="glass-card hidden">
+      <p class="muted">Foi convidado(a) para a comunidade</p>
+      <h2 id="invName" style="margin:6px 0;word-break:break-word"></h2>
+      <p class="muted">Instale a app e entre com a senha que a pessoa lhe deu.</p>
+    </section>
+
+    <section class="glass-card" style="text-align:left">
+      <h3>1. Instalar</h3>
+      <div id="done" class="notice ok hidden">A app já está instalada. Abra-a pelo ícone PROTECTTÚ no ecrã principal.</div>
+      <button id="btnInstall" class="btn-primary hidden" type="button">📲 Instalar a app</button>
+      <div id="iosBox" class="hidden"><p class="muted">No iPhone/iPad, em <b>Safari</b>:</p>
+        <ol class="muted" style="padding-left:20px;line-height:1.8"><li>Toque em <b>Partilhar</b> (o quadrado com a seta ⬆️)</li><li>Escolha <b>Adicionar ao ecrã principal</b></li><li>Toque em <b>Adicionar</b></li></ol></div>
+      <div id="andBox" class="hidden"><p class="muted">No Android, em <b>Chrome</b>:</p>
+        <ol class="muted" style="padding-left:20px;line-height:1.8"><li>Toque no menu <b>⋮</b> (canto superior)</li><li>Escolha <b>Instalar app</b> (ou «Adicionar ao ecrã principal»)</li><li>Confirme</li></ol></div>
+    </section>
+
+    <section class="glass-card" style="text-align:left">
+      <h3>2. Entrar</h3>
+      <p class="muted" style="margin-bottom:12px">Abra a app pelo ícone, ou continue já aqui no navegador.</p>
+      <a id="go" class="btn-primary" href="comunidade.html">Continuar para a app</a>
+    </section>
+  </div>
+  <script src="common.js"></script>
+  <script src="install.js"></script>
+  <script src="convite.js"></script>
+</body>
+</html>

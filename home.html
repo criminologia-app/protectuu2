@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebasedatabase.app https://*.firebaseio.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https: wss:; frame-src https://*.firebaseapp.com https://*.firebasedatabase.app https://*.firebaseio.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PROTECTTÚ - Início</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PROTECTTÚ">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#05070a">
+</head>
+<body>
+  <div class="container page-fade-in">
+    <header class="row" style="margin-bottom:20px">
+      <div>
+        <h1 class="logo-title" style="margin:0">PROTECTTÚ</h1>
+        <p class="muted">Sistema comunitário de emergência</p>
+      </div>
+      <span class="pill" data-online>Online</span>
+    </header>
+
+    <section class="glass-card row" style="border-left:4px solid var(--neon)">
+      <div>
+        <span class="muted">Estado da proteção</span>
+        <h2 id="estado" style="font-size:1.1rem">A verificar…</h2>
+      </div>
+      <a href="sos.html" class="btn-danger btn-sm" style="width:auto">🚨 S.O.S</a>
+    </section>
+
+    <section style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+      <a class="glass-card" href="sos.html" style="margin:0;text-align:center;text-decoration:none;color:inherit">
+        <h3>Botão S.O.S</h3><p class="muted">Pedido de socorro com GPS</p></a>
+      <a class="glass-card" href="comunidade.html" style="margin:0;text-align:center;text-decoration:none;color:inherit">
+        <h3>Comunidade</h3><p class="muted">Alertas e membros</p></a>
+      <a class="glass-card" href="mapa.html" style="margin:0;text-align:center;text-decoration:none;color:inherit">
+        <h3>Mapa</h3><p class="muted">A sua posição</p></a>
+      <a class="glass-card" href="observatorio.html" style="margin:0;text-align:center;text-decoration:none;color:inherit">
+        <h3>Histórico</h3><p class="muted">Alertas enviados</p></a>
+      <a class="glass-card" href="antirroubo.html" style="grid-column:1/-1;margin:0;text-align:center;text-decoration:none;color:inherit"><h3>🔒 Anti-roubo</h3><p class="muted">Ficha do aparelho, última posição e relatório para a polícia</p></a>
+      <a class="glass-card" href="seguranca.html" style="grid-column:1/-1;margin:0;text-align:center;text-decoration:none;color:inherit"><h3>🛡️ Segurança</h3><p class="muted">Zonas de risco, conselhos, avisos e perguntas</p></a>
+    </section>
+
+    <section class="glass-card">
+      <div class="row" style="margin-bottom:12px">
+        <h3 style="margin:0">Contactos de emergência</h3>
+        <a href="cadastro.html" style="font-size:.8rem;font-weight:700;text-decoration:none">Editar</a>
+      </div>
+      <div id="contactos"></div>
+    </section>
+
+    <section class="glass-card">
+      <div class="row" style="margin-bottom:12px">
+        <h3 style="margin:0">🚓 Polícia mais próxima</h3>
+        <a href="cadastro.html#policia" style="font-size:.8rem;font-weight:700;text-decoration:none">Definir</a>
+      </div>
+      <div id="policia"></div>
+    </section>
+
+    <section class="glass-card" style="text-align:center">
+      <h3>Partilhar com vizinhos</h3>
+      <p class="muted" style="margin-bottom:14px">Aponte a câmara para instalar a app.</p>
+      <div style="background:#fff;padding:10px;border-radius:12px;display:inline-block">
+        <img id="qr" alt="QR Code para abrir o PROTECTTÚ" width="140" height="140" style="display:block">
+      </div>
+      <p class="muted" id="qrErro" style="margin-top:8px;word-break:break-all"></p>
+      <div class="stack" style="margin-top:12px"><a id="instalar" class="btn-secondary btn-block" href="convite.html">📲 Instalar a app no telemóvel</a>
+        <a class="btn-primary" href="convidar.html">📨 Convidar para a minha comunidade</a></div>
+    </section>
+  </div>
+
+  <p style="text-align:center;margin:-70px 0 90px;position:relative"><a href="central.html" class="muted" style="text-decoration:none;font-size:.8rem">🛡 Acesso do administrador (Central)</a></p>
+  <p class="muted" style="text-align:center;margin:16px 0 90px"><a href="diagnostico.html" style="color:inherit">🔧 Diagnóstico do site</a></p>
+  <div id="nav"></div>
+  <script src="common.js"></script>
+  <script src="alarm.js"></script>
+  <script src="native-guardian.js"></script>
+  <script src="qrcode.js"></script>
+  <script src="install.js"></script>
+  <script src="home.js"></script>
+  <script type="module" src="alarmwatch.js"></script>
+  <script type="module" src="antiwatch.js"></script>
+</body>
+</html>

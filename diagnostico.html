@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: wss:; frame-src https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROTECTTÚ - Diagnóstico do site</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header><h1 class="logo-title">DIAGNÓSTICO</h1><p class="subtitle">Que ficheiros faltam no seu site?</p></header>
+    <section class="glass-card"><div id="sum" class="muted">A verificar…</div><p class="muted" style="margin-top:8px">Site: <span id="base"></span></p>
+      <div class="stack" style="margin-top:12px"><button class="btn-primary" id="again" type="button">Verificar outra vez</button><button class="btn-secondary btn-block" id="clean" type="button">Limpar a cache da app e recarregar</button></div></section>
+    <section class="glass-card" id="fbBox"><h3>Teste do Firebase (criar comunidades)</h3>
+      <p class="muted">Faz, passo a passo, o mesmo que a app: login, ligação à base de dados e criação de uma comunidade de teste (que depois apaga). Diz exatamente o que falha.</p>
+      <button class="btn-primary" id="fbRun" type="button" style="margin-top:10px">Testar o Firebase agora</button><ul class="tips" id="fbOut" style="margin-top:12px"></ul><div id="fbVer" style="margin-top:8px"></div></section>
+    <section class="glass-card hidden" id="missBox"><h3>Ficheiros em falta</h3><ul class="tips" id="miss"></ul></section>
+    <section class="glass-card hidden" id="oldBox"><h3>Ficheiros desatualizados (versão antiga)</h3><ul class="tips" id="old"></ul></section>
+    <section class="glass-card hidden" id="helpBox"><h3>Como corrigir</h3><ul class="tips" id="help"></ul></section>
+    <p class="muted" style="text-align:center"><a href="home.html" style="color:inherit">← Voltar à app</a></p>
+  </div>
+  <script src="common.js"></script>
+  <script src="diagnostico-lista.js"></script>
+  <script src="diagnostico.js"></script>
+  <script type="module" src="diagnostico-firebase.js"></script>
+</body>
+</html>
