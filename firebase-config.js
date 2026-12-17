@@ -1,5 +1,3 @@
-
-
 /* PROTECTTÚ — Camada Firebase (Firestore + Auth Anónima)
    Suporta:
    - Criação de comunidades com senha/código partilhado
@@ -25,9 +23,9 @@ import {
   serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-// 1. Configuração do projeto PROTECTTÚ (substitua pelos valores reais do seu projeto)
+// 1. Configuração do projeto PROTECTTÚ
 export const firebaseConfig = {
-  apiKey: "AIzaSyCJl3Q9qs4BmEqgjQZbuUbLugcy0A5ZdsE",
+  apiKey: "AIzaSyAYEth74sE4h64HEn7hZ76m-zwcqxVFvsk",
   authDomain: "proctcomp.web.app",
   databaseURL: "https://proctcomp-default-rtdb.firebaseio.com",
   projectId: "project-372769766741",
@@ -35,7 +33,6 @@ export const firebaseConfig = {
   messagingSenderId: "372769766741",
   appId: "1:372769766741:web:8e6debc3f284b47e8d43dc",
   measurementId: "G-38THCGPLC3",
-};
 };
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
@@ -109,7 +106,7 @@ export async function criarComunidade({ nomeComunidade, senha, nomeMembro, telef
     id: cid,
     nome: nomeLimpo,
     adminUid: user.uid,
-    senhaHash, // partilhe a senha em texto puro fora da app com quem quiser convidar
+    senhaHash,
     criadaEm: serverTimestamp(),
     atualizadaEm: serverTimestamp(),
   });
@@ -222,7 +219,7 @@ export async function dispararAlarmeComunidade(cid, {
   nomeEmissor,
   tipo = "sos",
   mensagem = "Pedido de ajuda imediato na comunidade!",
-  localizacao = null, // { lat, lng, acc }
+  localizacao = null,
 }) {
   const user = await garantirSessaoAuth();
   if (!cid) throw new Error("Comunidade inválida.");
@@ -312,7 +309,6 @@ export function escutarMembrosComunidade(cid, aoAtualizar, aoErro) {
   );
 }
 
-// Compatibilidade global opcional caso alguma página carregue funções na janela
 window.PTFirebase = {
   auth,
   db,
