@@ -1,11 +1,4 @@
-/* PROTECTTÚ — Camada Firebase (Firestore + Auth Anónima)
-   Suporta:
-   - Criação de comunidades com senha/código partilhado
-   - Entrada de vizinhos/membros mediante validação da senha
-   - Troca de mensagens em tempo real na comunidade
-   - Disparo e escuta de alarmes sincronizados entre todos os membros
-*/
- from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
 
 // 1. Configuração do projeto PROTECTTÚ
 // Import the functions you need from the SDKs you need
