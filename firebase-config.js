@@ -24,6 +24,6 @@ const firebaseConfig = {
   storageBucket: "proctcomp.firebasestorage.app",
   messagingSenderId: "51877215518",
   appId: "1:51877215518:web:ff504b361146eaf95c1d0f",
-  measurementId: "G-TXB5SDNECL"
+  measurementId: "G-TXB5SDNECL",
 };
 
