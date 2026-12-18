@@ -16,7 +16,7 @@ function friendly(e) {
   let t;
   if (/pt\/timeout/.test(m)) t = "O Firebase não respondeu a tempo. Quase sempre é o endereço da base de dados (databaseURL em firebase-config.js, com a região certa), a Internet ou o Realtime Database por criar.";
   else if (/PERMISSION_DENIED|permission/i.test(m)) t = mode === "create"
-    ? "O Firebase recusou criar a comunidade. Pode ser: (1) esse nome já existe — escolha outro; (2) as regras não estão publicadas — publique o database.rules.json mais recente e confirme que NÃO aparece erro vermelho (se aparecer, as regras antigas continuam ativas; use então o database.rules.simples.json)."
+    ? "O Firebase recusou criar a comunidade. Pode ser: (1) esse nome já existe — escolha outro; (2) use então o database.rules.simples.json)."
     : "Senha incorreta ou comunidade inexistente.";
   else if (/operation-not-allowed|admin-restricted/i.test(m)) t = "Ative o login Anónimo no Firebase (Authentication → Sign-in method → Anónimo).";
   else if (/unauthorized-domain/i.test(m)) t = "Domínio não autorizado: adicione-o em Authentication → Settings → Domínios autorizados.";
